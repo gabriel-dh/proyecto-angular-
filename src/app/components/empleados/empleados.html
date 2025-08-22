@@ -1,0 +1,142 @@
+<div class="container mt-5">
+  <h2 class="text-center mb-4">📋 Gestión de Empleados</h2>
+
+  <!-- FORMULARIO -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h5 class="card-title mb-3">
+        {{ editando ? "✏️ Editar Empleado" : "➕ Agregar Empleado" }}
+      </h5>
+
+      <!-- FORMULARIO NUEVO O EDICIÓN -->
+      @if (!editando) {
+        <form (ngSubmit)="agregarEmpleado()" class="row g-3">
+          <div class="col-md-4">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Nombre"
+              [(ngModel)]="nuevoEmpleado.nombre"
+              name="nombre"
+              required
+            />
+          </div>
+          <div class="col-md-4">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Puesto"
+              [(ngModel)]="nuevoEmpleado.cargo"
+              name="puesto"
+              required
+            />
+          </div>
+          <div class="col-md-4">
+            <input
+              type="number"
+              class="form-control"
+              placeholder="Salario"
+              [(ngModel)]="nuevoEmpleado.salario"
+              name="salario"
+              required
+            />
+          </div>
+          <div class="col-12 d-flex justify-content-end">
+            <button type="submit" class="btn btn-success">Guardar</button>
+          </div>
+        </form>
+      } @else {
+        <form (ngSubmit)="actualizarEmpleado()" class="row g-3">
+          <div class="col-md-4">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Nombre"
+              [(ngModel)]="empleadoSeleccionado!.nombre"
+              name="editNombre"
+              required
+            />
+          </div>
+          <div class="col-md-4">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Puesto"
+              [(ngModel)]="empleadoSeleccionado!.cargo"
+              name="editPuesto"
+              required
+            />
+          </div>
+          <div class="col-md-4">
+            <input
+              type="number"
+              class="form-control"
+              placeholder="Salario"
+              [(ngModel)]="empleadoSeleccionado!.salario"
+              name="editSalario"
+              required
+            />
+          </div>
+          <div class="col-12 d-flex justify-content-end">
+            <button type="submit" class="btn btn-warning me-2">Actualizar</button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              (click)="cancelarEdicion()"
+            >
+              Cancelar
+            </button>
+          </div>
+        </form>
+      }
+    </div>
+  </div>
+
+  <!-- LISTADO DE EMPLEADOS -->
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title mb-3">👥 Lista de Empleados</h5>
+      <table class="table table-hover table-bordered align-middle">
+        <thead class="table-dark text-center">
+          <tr>
+            <th>#</th>
+            <th>Nombre</th>
+            <th>Puesto</th>
+            <th>Salario</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="text-center">
+          @for (emp of empleados; track emp._id; let i = $index) {
+            <tr>
+              <td>{{ i + 1 }}</td>
+              <td>{{ emp.nombre }}</td>
+              <td>{{ emp.cargo }}</td>
+              <td>${{ emp.salario | number }}</td>
+              <td>
+                <button
+                  class="btn btn-warning btn-sm me-2"
+                  (click)="seleccionarEmpleado(emp)"
+                >
+                  ✏️ Editar
+                </button>
+                <button
+                  class="btn btn-danger btn-sm"
+                  (click)="eliminarEmpleado(emp._id)"
+                >
+                  🗑️ Eliminar
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="text-muted">
+                No hay empleados registrados
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
